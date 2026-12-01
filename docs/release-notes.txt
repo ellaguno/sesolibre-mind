@@ -1,2 +1,2 @@
-es: Fusión con operaciones: nuevos niveles para sumar, restar, multiplicar y dividir hasta llegar a la meta, y burbujas que se funden con más gracia. Recordatorio opcional por la mañana. En Laberinto de palabras el trazo a medias se queda dibujado.
-en: Fusion with operations: new levels to add, subtract, multiply and divide your way to the target, plus smoother bubble merges. Optional morning reminder. In Word Maze a half-drawn trail now stays on the board.
+es: Corrección: el recordatorio diario ya se activa y pide el permiso de notificaciones como debe.
+en: Fix: the daily reminder now turns on and asks for notification permission as it should.
