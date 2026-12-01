@@ -392,6 +392,8 @@ const es: Dict = {
     'Un aviso en este teléfono para no olvidar tu sesión del día. Cambias la hora o lo apagas en Ajustes.',
   'reminder.inviteYes': 'Sí, a las {time}',
   'reminder.inviteNo': 'No, gracias',
+  'reminder.error':
+    'No se pudo programar el recordatorio en este teléfono. Inténtalo más tarde.',
   'reminder.title': 'SesoLibre Mind',
   'reminder.body1': '¿Hacemos la sesión de hoy? Son unos 5 minutos. 🧠',
   'reminder.body2': 'Tu puzzle del día te espera. 🧩',
@@ -935,6 +937,7 @@ const en: Dict = {
     'A notification on this phone so you do not miss your daily session. You can change the time or turn it off in Settings.',
   'reminder.inviteYes': 'Yes, at {time}',
   'reminder.inviteNo': 'No, thanks',
+  'reminder.error': "Couldn't set up the reminder on this phone. Try again later.",
   'reminder.title': 'SesoLibre Mind',
   'reminder.body1': "Shall we do today's session? About 5 minutes. 🧠",
   'reminder.body2': 'Your puzzle of the day is waiting. 🧩',

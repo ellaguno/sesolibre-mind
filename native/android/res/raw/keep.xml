@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- R8 (shrinkResources) no ve que el ícono de la notificación se pide por
+     nombre desde JavaScript (smallIcon: 'ic_stat_mind'): sin esto lo borraría
+     de la compilación de Play. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_mind" />

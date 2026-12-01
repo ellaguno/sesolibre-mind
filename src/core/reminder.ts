@@ -20,14 +20,20 @@ const MESSAGES = 4;
 
 export const remindersSupported = () => Capacitor.isNativePlatform();
 
+/**
+ * El plugin va envuelto en un objeto: un proxy de Capacitor devuelto tal cual
+ * desde una función async se toma por promesa (se le llama `.then()`) y en
+ * Android falla con «LocalNotifications.then() is not implemented».
+ */
 async function plugin() {
-  return (await import('@capacitor/local-notifications')).LocalNotifications;
+  const { LocalNotifications } = await import('@capacitor/local-notifications');
+  return { ln: LocalNotifications };
 }
 
 /** Pide permiso de notificaciones (Android 13+). true si quedó concedido. */
 export async function requestReminderPermission(): Promise<boolean> {
   if (!remindersSupported()) return false;
-  const ln = await plugin();
+  const { ln } = await plugin();
   const cur = await ln.checkPermissions();
   if (cur.display === 'granted') return true;
   const res = await ln.requestPermissions();
@@ -55,7 +61,7 @@ export function reminderDates(
 
 export async function syncReminder(): Promise<void> {
   if (!remindersSupported()) return;
-  const ln = await plugin();
+  const { ln } = await plugin();
   await ln.cancel({
     notifications: Array.from({ length: DAYS + 1 }, (_, k) => ({ id: BASE_ID + k })),
   });
@@ -85,7 +91,7 @@ export async function listenReminderTaps(
   go: (route: string) => void,
 ): Promise<() => void> {
   if (!remindersSupported()) return () => {};
-  const ln = await plugin();
+  const { ln } = await plugin();
   const handle = await ln.addListener('localNotificationActionPerformed', (e) => {
     const route = (e.notification.extra as { route?: string } | undefined)?.route;
     if (route) go(route);

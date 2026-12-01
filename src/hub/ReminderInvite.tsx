@@ -24,13 +24,17 @@ export default function ReminderInvite({ show }: { show: boolean }) {
 
   const accept = async () => {
     setReminderAsked();
-    if (!(await requestReminderPermission())) {
-      setMsg(t('reminder.denied'));
-      return;
+    try {
+      if (!(await requestReminderPermission())) {
+        setMsg(t('reminder.denied'));
+        return;
+      }
+      setReminder(true, MORNING);
+      await syncReminder();
+      setMsg(t('reminder.on', { time: MORNING }));
+    } catch {
+      setMsg(t('reminder.error'));
     }
-    setReminder(true, MORNING);
-    await syncReminder();
-    setMsg(t('reminder.on', { time: MORNING }));
   };
 
   return (

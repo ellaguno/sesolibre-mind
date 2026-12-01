@@ -92,18 +92,22 @@ export default function SettingsScreen() {
 
   const toggleReminder = async () => {
     setReminderMsg(null);
-    if (reminder) {
-      setReminder(false);
+    try {
+      if (reminder) {
+        setReminder(false);
+        await syncReminder();
+        return;
+      }
+      if (!(await requestReminderPermission())) {
+        setReminderMsg(t('reminder.denied'));
+        return;
+      }
+      setReminder(true);
       await syncReminder();
-      return;
+      setReminderMsg(t('reminder.on', { time: reminderTime }));
+    } catch {
+      setReminderMsg(t('reminder.error'));
     }
-    if (!(await requestReminderPermission())) {
-      setReminderMsg(t('reminder.denied'));
-      return;
-    }
-    setReminder(true);
-    await syncReminder();
-    setReminderMsg(t('reminder.on', { time: reminderTime }));
   };
   const start = useLevels((s) => s.start);
   const chooseStart = useLevels((s) => s.choose);
