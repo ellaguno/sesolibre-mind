@@ -52,7 +52,7 @@ const SCORE_ACTIVITIES = [
     // SesoLibre Games (repo sesolibre-games, src/core/online.ts). «lvl» separa
     // modalidades que no se comparan entre sí:
     //   minesweeper / sudoku / ajedrez: easy | medium | hard (ajedrez = vs IA)
-    //   solitaire: d1 | d3 (robar 1 o 3) · figures: limited | free · resto: all
+    //   solitaire: d1 | d3 (robar 1 o 3) · figures: limited | free · resto: all (incl. g2048)
     'games' => [
         'figures' => ['higher', 1, 9999999],
         'glotono' => ['higher', 1, 9999999],
@@ -61,6 +61,7 @@ const SCORE_ACTIVITIES = [
         'sudoku' => ['lower', 10, 36000], // segundos
         'solitaire' => ['lower', 20, 5000], // jugadas
         'ajedrez' => ['lower', 3, 2000], // medias jugadas hasta dar mate
+        'g2048' => ['higher', 4, 9999999], // puntos (suma de combinaciones)
     ],
 ];
 
