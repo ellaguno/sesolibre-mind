@@ -62,6 +62,10 @@ catálogo completo, arquitectura y roadmap. Publicación:
 [`docs/PLAY-LISTING.md`](./docs/PLAY-LISTING.md) (ficha de Play) y
 [`docs/PRIVACY.md`](./docs/PRIVACY.md) (política de privacidad).
 
+## Apoya este proyecto
+
+☕ Si este proyecto te sirve, puedes apoyarlo: [cómprame un café](https://buymeacoffee.com/ellaguno).
+
 ## Licencia
 
 [Apache License 2.0](./LICENSE) © 2026 Eduardo Llaguno.
